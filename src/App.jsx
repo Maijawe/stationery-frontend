@@ -1,4 +1,13 @@
 import { useEffect, useState } from 'react'
+import backgroundImage from './assets/background-image.jpg'
+import sheetProtectorImage from './assets/sheet-protector.jpg'
+import accessoryImage from './assets/accessory.jpg'
+import markerImage from './assets/marker.jpg'
+import tapeImage from './assets/tape.jpg'
+import artImage from './assets/art.jpg'
+import artPaperImage from './assets/artpaper.jpg'
+import bagImage from './assets/bag.jpg'
+import penImage from './assets/pen.jpg'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
@@ -21,6 +30,7 @@ function App() {
       try {
         const response = await fetch(`${API_URL}/products/categories`)
         const data = await response.json()
+
 
         if (data.success) {
           setCategories(data.categories)
@@ -181,61 +191,79 @@ function requestQuotation() {
         Your trusted stationery partner for school, office and business.
       </div>
 
-      {/* Navigation */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
-          <a
-            href="#home"
-            className="shrink-0 text-2xl font-extrabold tracking-tight text-blue-800"
-          >
-            Modirwa<span className="text-blue-500">.</span>
-            <span className="block text-xs font-medium tracking-widest text-slate-500">
-              STATIONERY
-            </span>
-          </a>
+{/* Navigation */}
+<header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
+  <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4">
 
-          <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
-            <a href="#home" className="transition hover:text-blue-700">
-              Home
-            </a>
-            <a href="#categories" className="transition hover:text-blue-700">
-              Categories
-            </a>
-            <a href="#products" className="transition hover:text-blue-700">
-              Products
-            </a>
-            <a href="#contact" className="transition hover:text-blue-700">
-              Contact
-            </a>
-          </nav>
+    {/* Logo */}
+    <a
+      href="#home"
+      className="shrink-0 text-2xl font-extrabold tracking-tight text-blue-800"
+    >
+      Modirwa<span className="text-blue-500">.</span>
+      <span className="block text-xs font-medium tracking-widest text-slate-500">
+        STATIONERY
+      </span>
+    </a>
 
-          <button
-            onClick={() =>
-              document.getElementById('quotation')?.scrollIntoView({
-                behavior: 'smooth',
-              })
-            }
-            className="shrink-0 rounded-lg bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-900"
-          >
-            Quotation ({quotationCount})
-          </button>
-        </div>
-      </header>
+    {/* Navigation links */}
+    <nav className="hidden items-center gap-6 text-sm font-medium lg:flex">
+      <a href="#home" className="transition hover:text-blue-700">Home</a>
+      <a href="#categories" className="transition hover:text-blue-700">Categories</a>
+      <a href="#products" className="transition hover:text-blue-700">Products</a>
+      <a href="#contact" className="transition hover:text-blue-700">Contact</a>
+    </nav>
+
+    {/* Search bar */}
+    <div className="order-3 w-full md:order-none md:flex-1 md:max-w-sm">
+      <div className="relative">
+        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg">
+          🔍
+        </span>
+
+        <input
+          id="product-search"
+          type="search"
+          value={search}
+          onChange={handleSearch}
+          placeholder="Find your product..."
+          className="w-full rounded-full border border-slate-300 bg-slate-50 py-2.5 pl-11 pr-4 text-sm outline-none transition focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-100"
+        />
+      </div>
+    </div>
+
+    {/* Quotation button */}
+    <button
+      onClick={() =>
+        document.getElementById('quotation')?.scrollIntoView({
+          behavior: 'smooth',
+        })
+      }
+      className="shrink-0 rounded-lg bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-900"
+    >
+      Quotation ({quotationCount})
+    </button>
+
+  </div>
+</header>
 
       {/* Hero */}
-      <section id="home" className="bg-blue-50">
+<section
+  id="home"
+  className="relative overflow-hidden" style={{ backgroundColor: '#a8eef1' }}
+>
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
           <div>
             <span className="inline-flex rounded-full border border-blue-200 bg-white px-4 py-2 text-sm font-semibold text-blue-800">
               Your stationery, made simple
             </span>
 
-            <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-              Everything you need.
-              <span className="block text-blue-800">All in one place.</span>
-            </h1>
+            <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-sky-500 sm:text-5xl lg:text-6xl">
+  Everything you need.
+  <span className="block text-blue-800">All in one place.</span>
+</h1>
 
-            <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600">
+            <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600 ">
               Discover stationery and office essentials for schools,
               businesses and everyday needs. Find your products and request
               a quotation with ease.
@@ -243,85 +271,35 @@ function requestQuotation() {
 
             <a
               href="#products"
-              className="mt-8 inline-flex items-center rounded-lg bg-blue-800 px-6 py-3.5 font-semibold text-white shadow-sm transition hover:bg-blue-900"
+              className="mt-8 inline-flex items-center rounded-lg bg-blue-800 px-6 py-3.5 font-semibold shadow-sm text-white transition hover:bg-blue-900"
             >
               Explore Products <span className="ml-2">→</span>
             </a>
 
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600 text-white">
               <span>✓ School supplies</span>
               <span>✓ Office essentials</span>
               <span>✓ Quotation requests</span>
             </div>
           </div>
 
-          <div className="relative">
-            <div className="rounded-3xl bg-blue-800 p-6 shadow-xl sm:p-10">
-              <div className="rounded-2xl bg-white p-6 sm:p-8">
-                <p className="text-sm font-semibold uppercase tracking-widest text-blue-700">
-                  The right tools for every task
-                </p>
+<div className="relative">
+  <img
+    src={backgroundImage}
+    alt="Modirwa Stationery"
+    className="h-[350px] w-full rounded-3xl object-cover shadow-xl sm:h-[450px]"
+  />
 
-                <div className="mt-7 grid grid-cols-2 gap-4">
-                  {[
-                    { icon: '✏️', label: 'Writing' },
-                    { icon: '📚', label: 'Books & paper' },
-                    { icon: '📎', label: 'Office essentials' },
-                    { icon: '🎨', label: 'Creative supplies' },
-                  ].map((item) => (
-                    <div
-                      key={item.label}
-                      className="rounded-xl bg-blue-50 p-5 text-center"
-                    >
-                      <span className="text-4xl">{item.icon}</span>
-                      <p className="mt-3 text-sm font-semibold text-slate-700">
-                        {item.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <p className="mt-6 text-center text-sm text-slate-500">
-                  For schools, offices and businesses
-                </p>
-              </div>
-            </div>
-
-            <div className="absolute -bottom-4 -left-3 rounded-xl bg-white px-5 py-3 shadow-lg sm:-left-6">
-              <p className="text-sm font-bold text-blue-900">
-                Simple. Convenient. Reliable.
-              </p>
-            </div>
-          </div>
+  <div className="absolute -bottom-4 -left-3 rounded-xl bg-white px-5 py-3 shadow-lg sm:-left-6">
+    <p className="text-sm font-bold text-blue-900">
+      Simple. Convenient. Reliable.
+    </p>
+  </div>
+</div>
         </div>
       </section>
 
-      {/* Search */}
-      <section className="mx-auto max-w-7xl px-5 py-10">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-          <label
-            htmlFor="product-search"
-            className="mb-3 block text-lg font-bold text-slate-900"
-          >
-            Find the products you need
-          </label>
 
-          <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl">
-              🔍
-            </span>
-
-            <input
-              id="product-search"
-              type="search"
-              value={search}
-              onChange={handleSearch}
-              placeholder="Search by description, SAP code or barcode..."
-              className="w-full rounded-lg border border-slate-300 py-3.5 pl-12 pr-4 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
-            />
-          </div>
-        </div>
-      </section>
 
       {/* Categories */}
       <section id="categories" className="mx-auto max-w-7xl px-5 py-10">
@@ -352,9 +330,59 @@ function requestQuotation() {
                   : 'border-slate-200 bg-white'
               }`}
             >
-              <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50 text-3xl">
-                {['✏️', '📄', '📎', '📚', '🎨', '📐', '📁', '🖊️'][index]}
-              </span>
+{category.toLowerCase().includes('sheet protector') ? (
+  <img
+    src={sheetProtectorImage}
+    alt="Sheet Protector"
+    className="h-20 w-full rounded-xl object-contain"
+  />
+) : category.toLowerCase().includes('accessor') ? (
+  <img
+    src={accessoryImage}
+    alt="Accessories"
+    className="h-20 w-full rounded-xl object-contain"
+  />
+) : category.toLowerCase().includes('acrylic marker') ? (
+  <img
+    src={markerImage}
+    alt="Acrylic Marker"
+    className="h-20 w-full rounded-xl object-contain"
+  />
+) : category.toLowerCase().includes('adhesive roller') ? (
+  <img
+    src={tapeImage}
+    alt="Adhesive Roller"
+    className="h-20 w-full rounded-xl object-contain"
+  />
+) : category.toLowerCase().includes('art & craft') ? (
+  <img
+    src={artImage}
+    alt="Art & Craft"
+    className="h-20 w-full rounded-xl object-contain"
+  />
+) : category.toLowerCase().includes('art paper/book') ? (
+  <img
+    src={artPaperImage}
+    alt="Art Paper/Book"
+    className="h-20 w-full rounded-xl object-contain"
+  />
+) : category.toLowerCase().includes('bag') ? (
+  <img
+    src={bagImage}
+    alt="Bag"
+    className="h-20 w-full rounded-xl object-contain"
+  />
+) : category.toLowerCase().includes('ballpoint pen') ? (
+  <img
+    src={penImage}
+    alt="Ballpoint Pen"
+    className="h-20 w-full rounded-xl object-contain"
+  />
+) : (
+  <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50 text-3xl">
+    {['✏️', '📄', '📎', '📚', '🎨', '📐', '📁', '🖊️'][index]}
+  </span>
+)}
 
               <h3 className="mt-5 font-bold text-slate-900">
                 {category}
@@ -663,7 +691,10 @@ function requestQuotation() {
             <p className="font-bold">Get in touch</p>
 
             <p className="mt-3 text-sm text-blue-100">
-              Contact details coming soon.
+              +27 61 637 6749
+            </p>
+            <p className="mt-3 text-sm text-blue-100">
+              Roodekop ext 31 , Germiston
             </p>
           </div>
         </div>
